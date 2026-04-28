@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>DSC Barcode Reader</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="top">
+        <div class="brand">
+          <div class="brand__title">DSC Barcode Reader</div>
+          <div class="brand__sub">Real-time boarding pass scan → sync</div>
+        </div>
+
+        <button id="btnSettings" class="btn btn--ghost" type="button" aria-haspopup="dialog">
+          Backend
+        </button>
+      </header>
+
+      <main class="main">
+        <section class="scanner">
+          <div class="scanner__frame" aria-label="Camera preview">
+            <div id="quaggaHost" class="scanner__host" aria-hidden="true"></div>
+            <video id="video" class="scanner__video" autoplay playsinline muted></video>
+            <div class="scanner__reticle" aria-hidden="true"></div>
+          </div>
+
+          <div class="scanner__controls">
+            <button id="btnStart" class="btn" type="button">Start scanning</button>
+            <button id="btnStop" class="btn btn--ghost" type="button" disabled>Stop</button>
+            <button id="btnFlip" class="btn btn--ghost" type="button" disabled title="Switch camera (rear / front)">
+              Flip camera
+            </button>
+          </div>
+
+          <p class="hint" id="hintSecure">
+            Camera access requires HTTPS or localhost. If you opened this over LAN on HTTP, use the HTTPS dev
+            server or deploy behind HTTPS.
+          </p>
+        </section>
+
+        <section class="status" aria-live="polite" aria-atomic="true">
+          <div id="statusPill" class="pill pill--idle">Idle</div>
+          <div class="status__text" id="statusText">Press “Start scanning”.</div>
+        </section>
+
+        <section class="result" aria-live="polite" aria-atomic="true">
+          <div class="result__row">
+            <div class="label">Last code</div>
+            <div class="value mono" id="lastCode">—</div>
+          </div>
+
+          <div class="card" id="passengerCard" hidden>
+            <div class="card__title" id="pName">—</div>
+            <div class="card__grid">
+              <div class="k">Flight</div>
+              <div class="v mono" id="pFlight">—</div>
+              <div class="k">Date</div>
+              <div class="v mono" id="pDate">—</div>
+              <div class="k">Destination</div>
+              <div class="v" id="pDest">—</div>
+              <div class="k">Status</div>
+              <div class="v" id="pStatus">—</div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="settingsDialog" class="dialog">
+      <form method="dialog" class="dialog__panel">
+        <div class="dialog__title">Backend settings</div>
+        <p class="dialog__hint">
+          If the reader is served from the same origin as the backend, leave this blank.
+        </p>
+        <label class="field">
+          <span class="field__label">Backend base URL</span>
+          <input
+            id="backendBase"
+            class="field__input mono"
+            inputmode="url"
+            placeholder="e.g. https://your-domain.com or http://localhost:3000"
+            autocomplete="off"
+          />
+        </label>
+        <div class="dialog__actions">
+          <button class="btn btn--ghost" value="cancel" type="submit">Cancel</button>
+          <button id="btnSaveSettings" class="btn" value="save" type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+

@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --background: #e5eaf2;
+  --foreground: #1a1a1a;
+  --header: #1a4b7c;
+  --panel: #ffffff;
+  --border: #9ca3af;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "Consolas", monospace;
+}
+
+html {
+  /* Scale down all Tailwind rem-based sizes (text-sm/base, padding, etc.) */
+  font-size: 10px;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 10px;
+  line-height: 1.1;
+}
+
+/* Denser, more "official" defaults */
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Slightly tighter default focus without bulky rings */
+:where(input, select, textarea, button):focus-visible {
+  outline: 2px solid rgba(20, 61, 102, 0.55);
+  outline-offset: 1px;
+}
+
+/* Reduce extra whitespace from headings */
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+}
+
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  /* Remove the app layout from print flow (visibility keeps spacing!) */
+  body[data-print-mode] > *:not(#print-host) {
+    display: none !important;
+  }
+
+  /* Use normal flow during print so page breaks work */
+  body[data-print-mode] .print-root {
+    display: block !important;
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+  }
+
+  body[data-print-mode] .print-root * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Force each section onto its own page */
+  .print-page {
+    display: block;
+    break-inside: avoid-page;
+    page-break-inside: avoid;
+    break-before: page !important;
+    page-break-before: always !important;
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+  .print-page:first-child {
+    break-before: auto;
+    page-break-before: auto;
+  }
+}
